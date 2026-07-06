@@ -25,6 +25,8 @@ function App() {
   const [petals, setPetals] = useState([]);
   const [hearts, setHearts] = useState([]);
   const [imgErrors, setImgErrors] = useState({});
+  const [isAudioStarted, setIsAudioStarted] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
   
   // Virtual Cake states
   const [micEnabled, setMicEnabled] = useState(false);
@@ -51,106 +53,107 @@ function App() {
     "The fortune says: You deserve all the happiness in the universe today! 🌌"
   ];
 
-  // 12 Memories List
   const memoriesList = [
     {
       id: 1,
-      title: "Our First Meeting",
-      desc: "The magic spark when I first saw you. The day everything changed.",
-      img: "/memories/photo1.jpg",
+      title: "The Start of Us",
+      desc: "That magical spark when I first saw you. The day my life changed for the better.",
+      img: "/slideshow/IMG20250623190733.jpg",
       emoji: "✨",
       gradient: "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)"
     },
     {
       id: 2,
       title: "Your Sweet Laugh",
-      desc: "The music that makes my heart skip a beat every single time.",
-      img: "/memories/photo2.jpg",
+      desc: "The music that makes my heart skip a beat. Seeing you happy is my greatest joy.",
+      img: "/slideshow/1750360954231.jpg",
       emoji: "🌸",
       gradient: "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)"
     },
     {
       id: 3,
       title: "Late Night Talks",
-      desc: "Whispering secrets under the moon, sharing our deepest thoughts.",
-      img: "/memories/photo3.jpg",
+      desc: "Whispering secrets under the dim sky, sharing our deepest thoughts and dreams.",
+      img: "/slideshow/IMG20251116182120.jpg",
       emoji: "📞",
       gradient: "linear-gradient(135deg, #faddb2 0%, #ffe3ec 100%)"
     },
     {
       id: 4,
       title: "First Walk Together",
-      desc: "Holding your hand felt like coming home. The perfect warmth.",
-      img: "/memories/photo4.jpg",
+      desc: "Holding your hand felt like coming home. The perfect warmth in the cool breeze.",
+      img: "/memories/1000202725.png",
       emoji: "👫",
       gradient: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)"
     },
     {
       id: 5,
-      title: "Your Gorgeous Eyes",
-      desc: "Two beautiful deep oceans where I get lost in love forever.",
-      img: "/memories/photo5.jpg",
+      title: "Mirror Selfie Love",
+      desc: "Looking at you looking back at me. Getting lost in your eyes, forever in love.",
+      img: "/slideshow/IMG20250602092657~2.jpg",
       emoji: "👀",
       gradient: "linear-gradient(135deg, #cd9cf2 0%, #f6f3ff 100%)"
     },
     {
       id: 6,
       title: "Sweet Adventures",
-      desc: "Every little journey we make together is written in my heart.",
-      img: "/memories/photo6.jpg",
+      desc: "Every little journey we make together, exploring beautiful places side by side.",
+      img: "/slideshow/IMG20251219170347~2.jpg",
       emoji: "✈️",
       gradient: "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)"
     },
     {
       id: 7,
-      title: "Cozy Movie Nights",
-      desc: "Warm blankets, sweet snacks, and your shoulder to lean on.",
-      img: "/memories/photo7.jpg",
+      title: "Cozy Outings",
+      desc: "Fun mall hangouts, casual walks, and sharing buckets of laughter and joy.",
+      img: "/memories/IMG20260117201017~3.jpg",
       emoji: "🍿",
       gradient: "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)"
     },
     {
       id: 8,
-      title: "Your Warm Hugs",
-      desc: "The safest and most comforting place in the entire world.",
-      img: "/memories/photo8.jpg",
+      title: "Your Warm Hugs & Kisses",
+      desc: "The safest and most comforting place in the entire world. Pure affection.",
+      img: "/slideshow/IMG20251208182238~2.jpg",
       emoji: "🤗",
       gradient: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)"
     },
     {
       id: 9,
-      title: "Our Inside Jokes",
-      desc: "Laughter that only you and I understand. Nobody else gets us.",
-      img: "/memories/photo9.jpg",
+      title: "Festive Night Out",
+      desc: "Dressed up for beautiful celebrations, sharing cold ice cream and warm smiles.",
+      img: "/memories/17fa7107-8029-46a2-b0df-7babc68f7ac0-1_all_20963.jpg",
       emoji: "😂",
       gradient: "linear-gradient(135deg, #fdcbf1 0%, #e6dee9 100%)"
     },
     {
       id: 10,
-      title: "Random Cafe Dates",
-      desc: "Sharing coffee, pastries, and dreams of our future.",
-      img: "/memories/photo10.jpg",
+      title: "Cafe Dates",
+      desc: "Sharing delicious drinks, finger food, and building a beautiful future conversation by conversation.",
+      img: "/slideshow/IMG-20260612-WA0062.jpg",
       emoji: "☕",
       gradient: "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)"
     },
     {
       id: 11,
       title: "Your Kind Heart",
-      desc: "How selflessly you care for everyone. It makes me love you more.",
-      img: "/memories/photo11.jpg",
+      desc: "How selflessly you care, holding my hand and reassuring me through every step.",
+      img: "/slideshow/IMG20251102213812.jpg",
       emoji: "😇",
       gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
     },
     {
       id: 12,
       title: "Growing Old Together",
-      desc: "To holding hands, fighting waves, and celebrating birthdays forever.",
-      img: "/memories/photo12.jpg",
+      desc: "To holding hands, blowing candles, fighting waves, and celebrating every birthday together.",
+      img: "/slideshow/1000202726.jpg",
       emoji: "💝",
       gradient: "linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%)"
     }
   ];
 
+  const introAudioRef = useRef(null);
+  const videoRef = useRef(null);
   const birthdayAudioRef = useRef(null);
   const memoriesAudioRef = useRef(null);
   const audioContextRef = useRef(null);
@@ -181,6 +184,66 @@ function App() {
     }
   }, [isGiftOpened]);
 
+  const handleIntroStart = () => {
+    if (isGiftOpened || isAudioStarted) return;
+
+    // Play intro background audio
+    if (introAudioRef.current) {
+      introAudioRef.current.play()
+        .then(() => {
+          setIsPlaying(true);
+          setIsAudioStarted(true);
+        })
+        .catch(err => console.log("Intro audio play failed:", err));
+    }
+
+    // Unmute and play the video
+    setVideoMuted(false);
+    if (videoRef.current) {
+      videoRef.current.play().catch(err => console.log("Video play failed:", err));
+    }
+  };
+
+  // Auto-play intro music and unmute video on first user interaction or load
+  useEffect(() => {
+    const handleGesture = () => {
+      handleIntroStart();
+      window.removeEventListener('click', handleGesture);
+      window.removeEventListener('touchstart', handleGesture);
+    };
+
+    if (!isGiftOpened && !isAudioStarted) {
+      window.addEventListener('click', handleGesture);
+      window.addEventListener('touchstart', handleGesture);
+      
+      // Attempt autoplay immediately
+      if (introAudioRef.current) {
+        introAudioRef.current.play()
+          .then(() => {
+            setIsPlaying(true);
+            setIsAudioStarted(true);
+          })
+          .catch(() => {
+            // If background audio fails to autoplay, we will wait for click gesture
+          });
+      }
+    }
+
+    return () => {
+      window.removeEventListener('click', handleGesture);
+      window.removeEventListener('touchstart', handleGesture);
+    };
+  }, [isGiftOpened, isAudioStarted]);
+
+  // Programmatic muted video autoplay fix (bypasses React JSX muted bug)
+  useEffect(() => {
+    if (!isGiftOpened && videoRef.current) {
+      videoRef.current.play().catch(err => {
+        console.log("Muted autoplay blocked or pending interaction:", err);
+      });
+    }
+  }, [isGiftOpened]);
+
   // Sync music playback when tab changes
   useEffect(() => {
     if (!isGiftOpened || !isPlaying) return;
@@ -198,41 +261,6 @@ function App() {
     }
   }, [activeTab, isGiftOpened, isPlaying]);
 
-  // Autoplay on load or first click anywhere on the page
-  useEffect(() => {
-    let autoplayInitiated = false;
-
-    const startAutoplay = () => {
-      if (autoplayInitiated) return;
-      if (birthdayAudioRef.current) {
-        birthdayAudioRef.current.play()
-          .then(() => {
-            setIsPlaying(true);
-            autoplayInitiated = true;
-            cleanupListeners();
-          })
-          .catch(err => {
-            console.log("Autoplay waiting for user gesture:", err);
-          });
-      }
-    };
-
-    const cleanupListeners = () => {
-      document.removeEventListener('click', startAutoplay);
-      document.removeEventListener('touchstart', startAutoplay);
-      document.removeEventListener('keydown', startAutoplay);
-    };
-
-    // Try immediately on load (in case browser allows it)
-    setTimeout(startAutoplay, 500);
-
-    // Add listener to capture first user gesture anywhere on screen
-    document.addEventListener('click', startAutoplay);
-    document.addEventListener('touchstart', startAutoplay);
-    document.addEventListener('keydown', startAutoplay);
-
-    return cleanupListeners;
-  }, []);
 
   // Clean up mic context on tab changes
   useEffect(() => {
@@ -265,18 +293,14 @@ function App() {
     }
   };
 
-  // Play music on first click anywhere on the page
-  const playMusicOnFirstClick = () => {
-    if (!isPlaying && birthdayAudioRef.current) {
-      birthdayAudioRef.current.play()
-        .then(() => setIsPlaying(true))
-        .catch(err => console.log("First click play failed:", err));
-    }
-  };
 
   // Open gift box
   const handleOpenGift = () => {
     setIsGiftOpened(true);
+    // Stop intro music
+    if (introAudioRef.current) {
+      introAudioRef.current.pause();
+    }
     // Force music to play when gift is opened
     if ((activeTab === 'home' || activeTab === 'wish') && birthdayAudioRef.current) {
       birthdayAudioRef.current.play()
@@ -291,8 +315,11 @@ function App() {
 
   // Playful No button movement
   const handleNoHover = () => {
-    const randomX = (Math.random() - 0.5) * 260;
-    const randomY = (Math.random() - 0.5) * 140;
+    const isMobile = window.innerWidth < 600;
+    const maxX = isMobile ? 80 : 130;
+    const maxY = isMobile ? 40 : 70;
+    const randomX = (Math.random() - 0.5) * 2 * maxX;
+    const randomY = (Math.random() - 0.5) * 2 * maxY;
     setNoButtonPosition({ x: randomX, y: randomY });
     setQuizAttempts(prev => prev + 1);
   };
@@ -422,21 +449,20 @@ function App() {
     setSlideIndex(prev => (prev - 1 + 12) % 12);
   };
 
-  // Timeline events
   const timelineEvents = [
     {
-      date: "THE DAY WE MET",
+      date: "1st March 2016",
       title: "The Start of Us",
       desc: "The day my life changed for the better. The moment I met you and realized how special you are."
     },
     {
-      date: "OUR FAVORITE DATE",
-      title: "Laughter & Sweet Talk",
+      date: "22nd January 2017",
+      title: "Our Favorite Date",
       desc: "Deep conversations, endless laughter, and sharing stories. The comfort of just being next to you."
     },
     {
-      date: "EVERY SINGLE DAY",
-      title: "Growing Stronger Together",
+      date: "27th April 2025",
+      title: "Every Single Day",
       desc: "Supporting each other's dreams, cheering each other up, and building a beautiful future step by step."
     }
   ];
@@ -445,15 +471,19 @@ function App() {
     <>
       {/* Background Audio Files */}
       <audio 
+        ref={introAudioRef} 
+        src="/happy-bday-saheli.mp3" 
+        onPlay={() => setIsPlaying(true)}
+      />
+      <audio 
         ref={birthdayAudioRef} 
         src="/happy-birthday.mp3" 
         loop 
-        autoPlay
         onPlay={() => setIsPlaying(true)}
       />
       <audio 
         ref={memoriesAudioRef} 
-        src="/memories-song.webm" 
+        src="/memories-song.mp3" 
         loop 
         onPlay={() => setIsPlaying(true)}
       />
@@ -492,28 +522,49 @@ function App() {
         </div>
       )}
 
-      {/* Intro Gift Screen */}
-      <div 
-        className={`gift-screen ${isGiftOpened ? 'hidden' : ''}`}
-        onClick={playMusicOnFirstClick}
-      >
+      <div className={`gift-screen ${isGiftOpened ? 'hidden' : ''}`}>
+        {!isGiftOpened && (
+          <>
+            <img src="/bubundudu1.png" alt="Bubu Dudu Birthday" className="intro-sticker sticker-1" />
+            <img src="/bubundudu2.png" alt="Bubu Dudu Rose" className="intro-sticker sticker-2" />
+            <img src="/bubundudu3.png" alt="Bubu Dudu Cake" className="intro-sticker sticker-3" />
+            <img src="/bubundudu4.png" alt="Bubu Dudu Cake Cutting" className="intro-sticker sticker-4" />
+          </>
+        )}
         <div className="gift-screen-content fade-in">
           <div className="hero-badge">
             <Sparkles size={14} style={{ marginRight: '6px' }} />
             For Someone Very Special
           </div>
           <h1>Happy Birthday, Saheli!</h1>
-          <p>I made something special to celebrate your beautiful day. Click the box to open it.</p>
+          <p>I made something special to celebrate your beautiful day. Watch this video first!</p>
           
-          <div className="gift-box-container" onClick={handleOpenGift}>
-            <div className="box-bow">
-              <div className="bow-knot" />
-            </div>
-            <div className="box-lid" />
-            <div className="box-body" />
+          <div 
+            className="youtube-container"
+            onClick={handleIntroStart}
+            onTouchStart={handleIntroStart}
+          >
+            {!isGiftOpened && (
+              <video 
+                ref={videoRef}
+                width="100%" 
+                height="100%" 
+                src="/intro-video.mp4" 
+                controls
+                autoPlay
+                muted={videoMuted}
+                playsInline
+                onPlay={handleIntroStart}
+                style={{ objectFit: 'cover' }}
+              >
+                Your browser does not support the video tag.
+              </video>
+            )}
           </div>
           
-          <div className="pulse-hint">Click the gift box to unwrap ❤️</div>
+          <button className="unwrap-btn" onClick={handleOpenGift}>
+            Unwrap Your Gift 🎁
+          </button>
         </div>
       </div>
 
@@ -527,7 +578,7 @@ function App() {
                 {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
               </button>
               <span className="music-title">
-                {(activeTab === 'home' || activeTab === 'wish') ? 'Happy Birthday.mp3' : 'Memories Song.webm'}
+                {(activeTab === 'home' || activeTab === 'wish') ? 'Happy Birthday.mp3' : 'Memories Song.mp3'}
               </span>
             </div>
           </div>
