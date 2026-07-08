@@ -1610,3 +1610,317 @@ body {
   }
 }
 
+/* Lock Screen Container Styles */
+.lock-screen-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: var(--deep-velvet);
+  box-sizing: border-box;
+}
+
+.lock-screen-card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 40px 30px;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 143, 163, 0.2);
+}
+
+.lock-icon-wrapper {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.2), rgba(255, 143, 163, 0.1));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 24px;
+  border: 1px solid rgba(255, 77, 109, 0.3);
+}
+
+.lock-icon {
+  color: var(--primary-pink);
+}
+
+.lock-screen-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.lock-hint {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1.2rem;
+  text-align: center;
+  letter-spacing: 4px;
+  border-radius: 50px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  outline: none;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.password-input:focus {
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.unlock-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+  color: white;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
+
+.unlock-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.5);
+}
+
+.password-error-msg {
+  margin-top: 20px;
+  color: #ff4d6d;
+  font-size: 0.95rem;
+  font-weight: 600;
+  animation: shakeCSS 0.5s ease-in-out;
+}
+
+@keyframes shakeCSS {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* Unlocking animations */
+.lock-screen-card.unlocking {
+  animation: unlockCardDissolve 1.2s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+}
+
+@keyframes unlockCardDissolve {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+    filter: blur(15px);
+  }
+}
+
+/* Burst Sparkle Particles (Sparkler Cross Shapes & Circles) */
+.unlock-sparkle-particle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1000;
+  animation: burstSparkle cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
+}
+
+.unlock-sparkle-particle.circle {
+  border-radius: 50%;
+}
+
+.unlock-sparkle-particle.spark {
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(var(--rot));
+}
+
+.unlock-sparkle-particle.spark::before,
+.unlock-sparkle-particle.spark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 2px;
+}
+
+.unlock-sparkle-particle.spark::before {
+  transform: rotate(45deg);
+}
+
+.unlock-sparkle-particle.spark::after {
+  transform: rotate(-45deg);
+}
+
+@keyframes burstSparkle {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(calc(var(--rot) * 0.15)) scale(1.3);
+    filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor);
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Custom CSS Gift Box styling */
+.gift-box-wrapper {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 30px;
+  cursor: pointer;
+  perspective: 400px;
+  animation: giftBounce 2s infinite ease-in-out;
+}
+
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+.gift-box-body {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 60px;
+  height: 55px;
+  background: var(--primary-pink);
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 -5px 10px rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-box-lid {
+  position: absolute;
+  top: 18px;
+  left: 6px;
+  width: 68px;
+  height: 12px;
+  background: var(--secondary-pink);
+  border-radius: 4px;
+  z-index: 2;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-box-ribbon-v {
+  position: absolute;
+  top: 0;
+  left: 25px;
+  width: 10px;
+  height: 100%;
+  background: #ffe066; /* Gold ribbon */
+}
+
+.gift-box-ribbon-h {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: #ffe066;
+}
+
+.gift-box-bow {
+  position: absolute;
+  top: 2px;
+  left: 28px;
+  width: 24px;
+  height: 20px;
+  z-index: 3;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-box-bow::before,
+.gift-box-bow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  background: #ffe066;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.gift-box-bow::after {
+  left: 8px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+}
+
+/* Bursting explosion animations */
+.gift-box-wrapper.bursting {
+  animation: giftExplode 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+.gift-box-wrapper.bursting .gift-box-lid {
+  transform: translateY(-80px) rotate(45deg) scale(0.6);
+  opacity: 0;
+}
+
+.gift-box-wrapper.bursting .gift-box-bow {
+  transform: translateY(-90px) rotate(-35deg) scale(0.4);
+  opacity: 0;
+}
+
+.gift-box-wrapper.bursting .gift-box-body {
+  transform: scale(0.2) rotate(15deg);
+  opacity: 0;
+}
+
+@keyframes giftExplode {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(255, 143, 163, 0));
+  }
+  20% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 25px rgba(255, 143, 163, 0.8));
+  }
+  100% {
+    transform: scale(0.5);
+    filter: drop-shadow(0 0 50px rgba(255, 143, 163, 1));
+  }
+}
+
+
