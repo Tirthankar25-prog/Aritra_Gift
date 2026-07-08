@@ -186,8 +186,10 @@ body {
 }
 
 .gift-screen p {
-  font-size: 1.1rem;
-  color: var(--text-muted);
+  font-size: 1.15rem;
+  color: #ffe3ec;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   margin-bottom: 40px;
 }
 
